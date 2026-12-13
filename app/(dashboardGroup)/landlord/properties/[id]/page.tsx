@@ -18,7 +18,6 @@ import {
 
 
 import { getSinglePropertyAction } from "../../_actions/propertyActions";
-import { getPropertyReviewsAction } from "../../../tenant/_actions/reviewActions";
 
 import { dummyImages } from "@/utils/images";
 
@@ -32,14 +31,13 @@ const LandlordPropertyDetailsPage = async ({ params }: PropertyDetailsPageProps)
   const { id } = await params;
 
   const result = await getSinglePropertyAction(id);
-  const reviewsResult = await getPropertyReviewsAction(id).catch(() => ({ success: false, data: [] }));
 
   if (!result.success || !result.data) {
     notFound();
   }
 
   const property = result.data;
-  const reviews = reviewsResult.success && Array.isArray(reviewsResult.data) ? reviewsResult.data : [];
+  const reviews: any[] = [];
 
   const images = Array.isArray(property.images)
     ? property.images.filter(Boolean)
